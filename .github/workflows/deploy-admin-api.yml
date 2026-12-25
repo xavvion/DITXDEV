@@ -19,7 +19,7 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: 2.20.12
+          version: 3.0.0
 
       - name: Deploy
         env:
