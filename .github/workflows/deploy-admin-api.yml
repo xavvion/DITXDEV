@@ -1,0 +1,27 @@
+name: Deploy DITXDEV API
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "DITXDEV-admin-api.zip"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare API
+        run: |
+          mkdir -p supabase/functions/admin-api
+          unzip -p DITXDEV-admin-api.zip index.ts > supabase/functions/admin-api/index.ts
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Deploy
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy admin-api --project-ref oatkbzlgaigtwfkzfxnm
